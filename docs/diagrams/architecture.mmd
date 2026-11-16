@@ -1,0 +1,14 @@
+flowchart LR
+  Browser[Browser] --> App[App.tsx]
+  App --> Explore[Explore workspace]
+  App --> CodeLab[Code Lab]
+  App --> Panel[Studio panel]
+  Explore --> Algorithms[Algorithms]
+  Explore --> Playback[Playback]
+  Explore --> Visualizations[Visualizations]
+  CodeLab --> Interpreter[AST interpreter]
+  Interpreter --> Worker[Dedicated Web Worker]
+  CodeLab --> Playback
+  Playback --> Visualizations
+  Panel --> Settings[(localStorage)]
+  App --> Settings

@@ -1,83 +1,137 @@
-<p align="center">
+<h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
-    <img src="docs/logo-light.svg" alt="Instralize" height="48">
+    <img src="docs/logo-light.svg" alt="Instralize logo mark" width="56" align="absmiddle">
   </picture>
+  &nbsp;Instralize
+</h1>
+
+<h4 align="center">Trace algorithms. Inspect every operation.</h4>
+
+<p align="center">
+  An <b>interactive algorithm visualizer</b> for <i>learning through execution traces</i>.
+  It uses <code>React</code> and <code>TypeScript</code> to animate sorting, searching, and recursion steps.
+  Explore built-in algorithms or run supported sorting code in Code Lab.
+</p>
+<p align="center"><sub>Open source · MIT License · Local browser workspace</sub></p>
+
+<p align="center">
+  <img alt="TypeScript 5.9" src="https://img.shields.io/badge/TypeScript-5.9-555555?style=for-the-badge&logo=typescript&logoColor=white&labelColor=3178C6">
+  <img alt="React 19.2" src="https://img.shields.io/badge/React-19.2-555555?style=for-the-badge&logo=react&logoColor=black&labelColor=61DAFB">
+  <img alt="Tailwind CSS 4.3" src="https://img.shields.io/badge/Tailwind_CSS-4.3-555555?style=for-the-badge&logo=tailwindcss&logoColor=white&labelColor=06B6D4">
+  <img alt="Vite 7.3" src="https://img.shields.io/badge/Vite-7.3-555555?style=for-the-badge&logo=vite&logoColor=white&labelColor=646CFF">
 </p>
 
 <p align="center">
-  An interactive algorithm studio built with React, TypeScript, and Vite.
+  <img src="docs/preview.png" alt="Instralize workspace with algorithm, input, visualization, and execution map nodes" width="90%">
 </p>
+<p align="center"><sub><i>The workspace connects inputs, algorithm traces, visualizations, and execution maps on an infinite canvas.</i></sub></p>
 
-![Instralize workspace: algorithm, input, visualization, and execution map nodes on an infinite canvas](docs/preview.png)
+### What problem does it solve?
 
-Explore built-in algorithms or write a sorting function and follow its execution in Code Lab.
+Reading an algorithm is not enough to see how each comparison, swap, recursive call, or return changes state. Students and developers need a way to inspect those intermediate operations without manually instrumenting every implementation. Instralize generates trace frames for built-in algorithms and displays the operation text, nearby steps, metrics, and resulting state while playback controls move through the run.
 
-## Run locally
+### Features
 
-```sh
-npm ci
+- **Algorithm explorer**<br>Runs sorting, searching, Fibonacci, factorial, and Tower of Hanoi visualizations.
+- **Trace playback**<br>Plays, pauses, seeks, replays, and steps through recorded algorithm frames.
+- **Execution inspector**<br>Explains operations, nearby steps, metrics, and recursion state for the current frame.
+- **Canvas workspace**<br>Connects algorithm, input, visualization, and execution map nodes on an infinite canvas.
+- **Code Lab**<br>Runs supported sorting functions in a dedicated Web Worker without `eval` or `Function`.
+- **Code tracing**<br>Highlights executed lines and exposes variables, call stacks, and temporary arrays.
+- **Workspace settings**<br>Remembers minimap, dot grid, snap-to-grid, and animated-link preferences locally.
+- **Accessible motion**<br>Pairs operation colors with text and respects reduced-motion preferences.
+
+### Usage
+
+Start the Vite development server, then choose Explore or Code Lab from the floating Studio panel.
+
+#### Run the main workflow
+
+```bash
 npm run dev
 ```
 
-```sh
-npm run build       # Type-check and build production assets
-npm run preview     # Serve the production build
-npm run lint        # ESLint, including React Hooks rules
-npm test            # Algorithms, playback, interpreter, and interaction tests
-npm run test:watch  # Watch unit tests
-npm run format      # Format source and configuration
-npm run format:check
-npx playwright install chromium
-npm run test:e2e    # Desktop/mobile flows against the production build
+In Explore, add an algorithm, input, visualization, or execution map node, then use the playback controls to inspect the generated trace. In Code Lab, choose a starter sorting example, edit `function sort(arr)`, and run it to inspect the recorded array frames.
+
+### Architecture
+
+```mermaid
+flowchart LR
+  Browser[Browser] --> App[App.tsx]
+  App --> Explore[Explore workspace]
+  App --> CodeLab[Code Lab]
+  App --> Panel[Studio panel]
+  Explore --> Algorithms[Algorithms]
+  Explore --> Playback[Playback]
+  Explore --> Visualizations[Visualizations]
+  CodeLab --> Interpreter[AST interpreter]
+  Interpreter --> Worker[Dedicated Web Worker]
+  CodeLab --> Playback
+  Playback --> Visualizations
+  Panel --> Settings[(localStorage)]
+  App --> Settings
+```
+<p align="center"><sub><i>Source: <code>docs/diagrams/architecture.mmd</code>. The app coordinates Explore and Code Lab, which share playback and visualization modules.</i></sub></p>
+
+### Project structure
+
+```text
+Instralize/  # React algorithm visualizer project
+├── .claude/        # Claude project configuration
+├── .figma/         # Figma project assets
+│   └── make/       # Figma Make workspace files
+├── docs/           # README assets and architecture diagram
+│   └── diagrams/   # Mermaid architecture sources
+├── e2e/            # Playwright production browser tests
+├── public/         # Static application assets
+├── src/            # Application source code
+│   ├── app/        # Workspace composition and canvas nodes
+│   ├── features/   # Algorithm visualizer feature modules
+│   └── shared/     # Reusable canvas and interface primitives
+├── LICENSE
+├── README.md
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
 ```
 
-## Explore
+### Getting started
 
-The algorithm browser contains bubble, selection, insertion, merge, quick, heap, shell, and counting sort; linear and binary search; Fibonacci, factorial, and Tower of Hanoi.
+#### Prerequisites
 
-Enter 1–64 comma-separated integers between −999 and 999. Invalid tokens produce an error rather than being discarded. Binary search requires ascending input and offers an explicit **Sort input** action; searches return the first matching index. Recursion limits are Fibonacci 0–8, factorial 0–10, and Hanoi 1–5.
+Install Node.js and npm.
 
-Play, pause, move backward or forward, seek on the timeline, replay, and change speed. The inspector explains operations, lists nearby steps, and shows metrics. Recursion cards show reached calls, evaluated base conditions, waiting states, and returned results; Hanoi also shows disk movements. Colors are paired with operation text. Reduced-motion preferences are respected.
+#### Clone and run
 
-## Studio panel
+```bash
+git clone https://github.com/Aicyraa/Instralize.git
+cd Instralize
+npm install
+npm run dev
+```
 
-The floating studio panel switches between Explore and Code Lab. Drag its logo to move it (or focus the logo and use the arrow keys); double-click it to reset its position. The settings button opens workspace actions and canvas preferences (minimap, dot grid, snap to grid, animated links), which are remembered locally.
+#### Build and lint
 
-Explore can add more Algorithms, Input, Visualization, and Execution map nodes, or a complete connected pipeline for side-by-side comparisons. Each visualization has its own timeline. Dependent nodes include a source menu for rewiring, and extra instances can be removed. In Code Lab, additional visualizations and execution maps mirror the same run, so you can compare display styles.
+```bash
+npm run build
+npm run lint
+```
 
-## Code Lab
+#### Run the tests
 
-Start with bubble sort, recursive merge sort, or recursive quicksort. Draft code is saved locally when browser storage is available. **Reset example** replaces the draft with the selected starter.
+```bash
+npm test
+```
 
-The entry point is `function sort(arr)`. Mutate the input and return nothing, or return a numeric array. Use:
+For browser flows against the production build, install Playwright Chromium and run `npm run test:e2e`.
 
-- Numeric/boolean literals and numeric arrays; `let` and `const`.
-- Named synchronous helper functions and recursion with plain parameters.
-- `if/else`, conditional expressions, `for`, `while`, `do/while`, `break`, and `continue`.
-- Arithmetic, comparisons, logical expressions, assignments, and increments.
-- Indexed array reads/writes and swap assignments such as `[arr[i], arr[j]] = [arr[j], arr[i]]`.
-- Array `length`, `slice`, `push`, and `pop`; `Math.floor`, `Math.min`, and `Math.max`.
+### Contributors
 
-Only function declarations are accepted at the top level. Imports, arbitrary objects/properties, classes, async code, browser/network APIs, built-in `.sort()`, and other syntax are unsupported. Out-of-bounds indexed access is an error. This is a documented JavaScript subset, not a general JavaScript runtime; `==` and `!=` use strict equality without coercion.
+<a href="https://github.com/Aicyraa/Instralize/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Aicyraa/Instralize" alt="Instralize contributors">
+</a>
 
-Code runs through an AST interpreter in a dedicated Web Worker; it is never passed to `eval` or `Function`. Limits are 20KB source, 100,000 interpreter operations, 10,000 trace frames, 64 calls, 256 cells per array, 8,192 cumulative array cells, and a three-second worker deadline. **Stop**, changing source/input, and leaving the tab terminate pending execution. Recorded partial traces remain available after runtime/limit failures or Stop; editing invalidates them.
+### License
 
-The editor highlights execution lines and exposes variables and the call stack. Temporary arrays appear in the working-buffer display while the original input remains visible; returned arrays become the final visualization. Tab indents; Escape followed by Tab leaves the editor.
-
-Unrelated code that never inspects or modifies the input is rejected. Supported but incorrect attempts remain playable. Result checks require ascending order and preservation of all input values. **Check examples** runs seven fixed edge cases and reports the first failure. Passing examples is not proof of correctness.
-
-## Code organization
-
-- `src/app/`: workspace composition.
-- `src/features/algorithms/`: registry, validation, and pure trace generators.
-- `src/features/playback/`: reducer, timer lifecycle, and transport controls.
-- `src/features/visualizations/`: array, recursion, and inspector views.
-- `src/features/code-lab/`: editor, interpreter, worker protocol, and examples.
-- `src/shared/`: shared interface primitives.
-- `e2e/`: production browser checks.
-- `docs/`: README images and logo variants.
-
-Immutable frames contain resulting state, so backward seeking does not replay mutations. Each workspace owns its playback state. Algorithm complexity labels exclude trace-recording overhead. Tailwind provides theme tokens and layout utilities; component CSS handles diagram geometry. Motion handles element transitions, and IBM Plex fonts are bundled locally.
-
-See `AGENTS.md` for contributor guidelines. Favicon credit: Flaticon.
+Distributed under the MIT License. See [`LICENSE`](LICENSE) for details.
